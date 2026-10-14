@@ -6,7 +6,8 @@ import eu.osmosis.version.core.testapp.TestApp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.http.ResponseEntity;
 
 /**
@@ -15,6 +16,7 @@ import org.springframework.http.ResponseEntity;
  * {@code AutoConfiguration.imports} file turns every consumer's {@code /version} into a 404, and
  * this is what catches that.
  */
+@AutoConfigureTestRestTemplate
 @SpringBootTest(classes = TestApp.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class VersionEndpointTest {
 
