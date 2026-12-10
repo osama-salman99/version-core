@@ -1,13 +1,12 @@
 # version-core
 
-The example.test `/version` endpoint, as a library. One class, one endpoint, no configuration:
+A `/version` endpoint for Spring Boot services, as a library. One class, one endpoint, no configuration:
 
 ```
 GET /version  ->  {"version":"v129"}   (Cache-Control: no-store)
 ```
 
-Every service on the fleet had its own byte-identical copy of this controller (crawler-core,
-transport-service, osmosis-auth, media-app, home-app). This is that copy, once.
+Every service used to carry its own byte-identical copy of this controller. This is that copy, once.
 
 ## Why the endpoint exists
 
@@ -22,7 +21,7 @@ would agree with the cached page and hide the very mismatch it exists to reveal.
 Add it as a git submodule and wire it as a Gradle subproject.
 
 ```bash
-git submodule add git@github.com:osama-salman99/version-core version-core
+git submodule add https://github.com/osama-salman99/version-core version-core
 ```
 
 `settings.gradle`:
@@ -39,19 +38,15 @@ dependencies {
 }
 ```
 
-Consumers that get version-core **through** another library (crawler-core vendors it, so the
-crawlers do) must also point Gradle at where it actually sits:
+Consumers that get version-core **through** another library that vendors it as a nested submodule
+must also point Gradle at where it actually sits:
 
 ```gradle
 include ':version-core'
-project(':version-core').projectDir = file('crawler-core/version-core')
+project(':version-core').projectDir = file('other-library/version-core')
 ```
 
 Skipping those lines fails the build with `Project with path ':version-core' could not be found`.
-
-CI needs the repo secret `VERSION_CORE_DEPLOY_KEY` and a `github-version-core` SSH host alias
-before `git submodule update --init --recursive`, the same way crawler-core and auth-core are
-authorised.
 
 ## What the consumer still owns
 

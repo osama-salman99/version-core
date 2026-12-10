@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Reports the build version this service is actually running, uncached, at {@code /version}.
  *
- * <p>Every example.test frontend bakes the same value into its page at build time and compares the
+ * <p>A service's frontend bakes the same value into its page at build time and compares the
  * two: the page says what the browser loaded, this endpoint says what the server is serving, so a
  * mismatch means the browser is showing a stale cached build rather than that the deploy failed.
  * That check is why the response is {@code no-store} — a cached {@code /version} would agree with a
