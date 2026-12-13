@@ -21,7 +21,7 @@ would agree with the cached page and hide the very mismatch it exists to reveal.
 Add it as a git submodule and wire it as a Gradle subproject.
 
 ```bash
-git submodule add https://github.com/osama-salman99/version-core version-core
+git submodule add https://github.com/<owner>/version-core version-core
 ```
 
 `settings.gradle`:
@@ -75,5 +75,27 @@ different type, so both register and Spring fails at startup with an ambiguous m
 `GET /version`. That failure is loud and happens in CI, not in production — but it is still a
 failure, so do both halves together.
 
-The SSO wall in [auth-core](https://github.com/osama-salman99/auth-core) already treats `/version`
+The SSO wall in [auth-core](https://github.com/<owner>/auth-core) already treats `/version`
 as public, so a walled service can be polled without a cookie.
+
+## Settings
+
+None. The only input is the `osmosis-version` resource described above; without it the endpoint
+answers `dev`.
+
+## Building it
+
+version-core is a library, not a service: there is nothing to start. To build it and run its tests
+on its own you need Java 25 (Gradle fetches the rest through the wrapper):
+
+```bash
+git clone https://github.com/<owner>/version-core
+cd version-core
+./gradlew clean build --parallel
+```
+
+It is built against Spring Boot 4.2.0.
+
+## Licence
+
+Apache License 2.0, see LICENSE.
